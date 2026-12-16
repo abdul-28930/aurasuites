@@ -9,9 +9,9 @@ import RequestForm from '../../components/RequestForm';
 import { useSearch } from '../../components/SearchContext';
 import { loadHotels } from '../../lib/data';
 import { rupees } from '../../lib/client';
-import { CONTACT } from '../../data/hotels';
+import ContactActions from '../../components/ContactActions';
 import type { Hotel } from '../../lib/rooms';
-import { Bed, Bath, Users, Phone } from 'lucide-react';
+import { Bed, Bath, Users } from 'lucide-react';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const { hotels } = await loadHotels();
@@ -94,7 +94,8 @@ export default function HotelPage({ hotel, live, hotels }: { hotel: Hotel; live:
                 <p className="text-xs text-ink/50">Pay at the hotel. Free cancellation until your stay begins.</p>
               </div>
             ) : <p className="mt-3 text-sm">Send a request above or call us.</p>}
-            <a href={`tel:+91${hotel.phone || CONTACT.phone}`} className="mt-4 flex items-center gap-2 text-sm text-gold-dark"><Phone size={14} /> {hotel.phone || CONTACT.phoneDisplay}</a>
+            <p className="mt-5 text-xs uppercase tracking-[0.16em] text-ink/60">Prefer to book by message or call?</p>
+            <ContactActions className="mt-2" message={`Hello Aura Suites, I would like to book a room at ${hotel.name}.`} />
           </div>
         </aside>
       </div>

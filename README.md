@@ -9,7 +9,7 @@ Data lives in Supabase Postgres, reached **only from the server** with the servi
 
 1. **Create a Supabase project.**
 2. **Run the migrations** in `supabase/migrations/`, in order, in the SQL editor (each is safe to run twice):
-   `001_schema.sql` to `007_storage_bucket.sql` (`005_seed.sql` is optional starter data; `007` creates the public `hotel-images` photo bucket).
+   `001_schema.sql` to `008_booking_number.sql` (`005_seed.sql` is optional starter data; `007` creates the public `hotel-images` photo bucket).
 3. **Check Storage** shows a public bucket named `hotel-images` (migration 007 creates it; you can also create it by hand).
 4. **Set the environment variables** (copy `.env.example`). `ADMIN_SESSION_SECRET` must be at least 32 random characters.
 5. **Deploy / redeploy.** `SUPABASE_URL` is also read at build time for `next.config.js` image settings, so redeploy after setting it.

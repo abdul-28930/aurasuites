@@ -15,7 +15,7 @@ export default function RequestForm({ hotel }: { hotel: string }) {
     const r = await api('/api/send-booking', { method: 'POST', body: { ...f, hotel } });
     if (r.ok) return setState('sent');
     if (r.fields) setErrs(r.fields);
-    setMsg(r.error === 'email_not_configured' ? `Online requests are not available right now. Please email ${CONTACT.email} or call ${CONTACT.phoneDisplay}.` : friendly(r));
+    setMsg(r.error === 'email_not_configured' ? `Online requests are not available right now. Please message us on WhatsApp or call ${CONTACT.phoneDisplay}, or email ${CONTACT.email}.` : friendly(r));
     setState('failed');
   };
   if (state === 'sent') return <p className="border border-gold/40 bg-ivory p-5">Thank you. We have your request and will get back to you shortly.</p>;

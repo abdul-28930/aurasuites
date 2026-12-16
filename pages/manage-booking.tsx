@@ -4,7 +4,7 @@ import Layout from '../components/Layout';
 import UpiCard from '../components/UpiCard';
 import { api, friendly, prettyDate, rupees, today } from '../lib/client';
 import { loadHotels } from '../lib/data';
-import { CONTACT } from '../data/hotels';
+import { CONTACT, callLink, whatsappLink } from '../data/hotels';
 
 export const getStaticProps: GetStaticProps = async () => {
   const { live } = await loadHotels();
@@ -41,7 +41,7 @@ export default function ManageBooking({ live }: { live: boolean }) {
       <section className="section max-w-xl">
         <p className="eyebrow">Manage booking</p>
         <h1 className="mt-2 text-4xl">Find your booking</h1>
-        {!live ? <p className="mt-6">Online booking management is not available right now. Please call <a className="text-gold-dark" href={`tel:+91${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a>.</p> : (
+        {!live ? <p className="mt-6">Online booking management is not available right now. Please <a className="text-gold-dark" href={whatsappLink()} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a> or call <a className="text-gold-dark" href={callLink()}>{CONTACT.phoneDisplay}</a>.</p> : (
           <form onSubmit={look} className="mt-6 space-y-3">
             <div><label className="label" htmlFor="m-ref">Booking reference</label><input id="m-ref" className="input" placeholder="AUR-XXXXXX" value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} />{errs.reference && <p className="err">{errs.reference}</p>}</div>
             <div><label className="label" htmlFor="m-phone">Phone used for the booking</label><input id="m-phone" className="input" type="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />{errs.phone && <p className="err">{errs.phone}</p>}</div>
