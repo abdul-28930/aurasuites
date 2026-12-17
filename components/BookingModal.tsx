@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Bed, Bath, Users, X, Check } from 'lucide-react';
 import Img from './Img';
 import UpiCard from './UpiCard';
+import ContactActions from './ContactActions';
 import { api, friendly, nightsBetween, prettyDate, rupees } from '../lib/client';
 import { useSearch } from './SearchContext';
 
@@ -115,6 +116,10 @@ export default function BookingModal({ hotelSlug, hotelName, onClose, initialRoo
             <p className="mt-2 text-sm text-ink/70">{done.room_name} · {prettyDate(done.check_in)} → {prettyDate(done.check_out)} · {rupees(done.total)} to pay at the hotel</p>
             <p className="mt-1 text-xs text-ink/50">Keep this reference and your phone number to view or cancel the booking at Manage booking.</p>
             <UpiCard reference={done.reference} total={done.total} paid={0} />
+            <div className="mt-6 border-t border-ink/10 pt-5">
+              <p className="text-sm">Questions about your booking? Message us on WhatsApp, or call.</p>
+              <ContactActions className="mt-3 justify-center" message={`Hello Aura Suites, my booking reference is ${done.reference} (${hotelName}).`} />
+            </div>
             <button className="btn btn-dark mt-6" onClick={onClose}>Done</button>
           </div>
         )}

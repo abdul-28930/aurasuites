@@ -7,7 +7,7 @@ import HotelCard from '../components/HotelCard';
 import RoomCard from '../components/RoomCard';
 import GallerySection, { type GalleryItem } from '../components/GallerySection';
 import Reveal from '../components/Reveal';
-import { CONTACT } from '../data/hotels';
+import { CONTACT, callLink, whatsappLink } from '../data/hotels';
 import { loadHotels, loadSitePhotos, type SitePhotos } from '../lib/data';
 import { groupRooms, type Hotel } from '../lib/rooms';
 
@@ -75,7 +75,8 @@ export default function Home({ hotels, live, photos }: { hotels: Hotel[]; live: 
         <Reveal delay={0.15} className="md:pt-8">
           <p className="eyebrow">Reservations</p>
           <p className="mt-3 font-serif text-2xl md:text-3xl"><a className="link-draw" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
-          <p className="mt-3 font-serif text-2xl md:text-3xl"><a className="link-draw" href={`tel:+91${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a></p>
+          <p className="mt-3 font-serif text-2xl md:text-3xl"><a className="link-draw" href={whatsappLink('Hello Aura Suites, I would like to book a room.')} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.phoneDisplay}</a></p>
+          <p className="mt-3 font-serif text-xl text-ink/70 md:text-2xl"><a className="link-draw" href={callLink()}>or call {CONTACT.phoneDisplay}</a></p>
           <p className="mt-6 text-sm"><Link href="/manage-booking" className="link-draw">Manage an existing booking</Link></p>
         </Reveal>
       </section>
